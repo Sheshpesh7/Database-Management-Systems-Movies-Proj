@@ -155,7 +155,7 @@ def main():
                 print(f"Error inserting {details['title']}: {err}")
 
             #The API has a request limit so we make sure to not exceed it
-            time.sleep(0.2)
+            time.sleep(0.1)
 
         page += 1
 

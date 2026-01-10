@@ -3,7 +3,7 @@ from mysql.connector import errorcode
 
 DB_CONFIG = {
     'user': 'ghivoly1',
-    'password': 'Pass',
+        'password': 'Pass',
     'host': '127.0.0.1',
     'port': 3305,
     'database': 'ghivoly1',
@@ -50,7 +50,6 @@ TABLES['Movie_Genres'] = (
     "  PRIMARY KEY (movie_id, genre_id),"
     "  FOREIGN KEY (movie_id) REFERENCES Movies (movie_id) ON DELETE CASCADE,"
     "  FOREIGN KEY (genre_id) REFERENCES Genres (genre_id) ON DELETE CASCADE"
-    "  INDEX idx_mg_genre (genre_id)"
     ") ENGINE=InnoDB")
 
 # Actors Table
@@ -73,7 +72,6 @@ TABLES['Movie_Cast'] = (
     "  PRIMARY KEY (movie_id, actor_id),"
     "  FOREIGN KEY (movie_id) REFERENCES Movies (movie_id) ON DELETE CASCADE,"
     "  FOREIGN KEY (actor_id) REFERENCES Actors (actor_id) ON DELETE CASCADE"
-    "  INDEX idx_cast_actor (actor_id)"
     ") ENGINE=InnoDB")
 
 

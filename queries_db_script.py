@@ -170,14 +170,27 @@ def query_4(genre_name, min_rating):
 
     if not results:
         print(f"No {genre_name} movies found with rating >= {min_rating}")
+        cursor.close()
+        conn.close()
+        return
 
 
     # Print the Title, Rating and snippet of the Overview
-    print(f"{'Title':<35} | {'Rating'} | {'Snippet'}")
-    print("-" * 50)
+    print(f"{'Title':<35} | {'Rating':<6} | {'Snippet'}")
+    print("-" * 80)
+
     for row in results:
-        Snippet = row[1] or "" # handle NULL
-        print(f"{row[0]:<35} | {row[1]:.2f} | {Snippet[:60]}")
+        title = row[0]
+        rating = row[1]
+        overview = row[2]
+
+        # in cases where overview might be empty (None)
+        if overview is None:
+            snippet = ""
+        else:
+            snippet = overview[:50].replace('\n', ' ') + "..."
+
+        print(f"{title[:35]:<35} | {rating:<6.2f} | {snippet}")
 
     cursor.close()
     conn.close()
