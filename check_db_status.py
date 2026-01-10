@@ -49,6 +49,7 @@ def main():
     except mysql.connector.Error as err:
         print(f"Error: {err}")
     finally:
+        if cursor: cursor.close()
         if cnx: cnx.close()
 
 

@@ -30,12 +30,17 @@ def query_1(search_term):
     # print name and snippet of the overview of the first 3 results.
     for row in cursor.fetchall():
         print(f"Found: {row[0]}")
-        print(f"Snippet: ...{row[1][:60]}...")
+        overview = row[1] or "" # handle NULL overviews
+        print(f"Snippet: ...{overview[:60]}...")
+    cursor.close()
     conn.close()
 
 
 def query_2(include_genres, exclude_genres=[]):
     """Find movies that contain all the genres in the INCLUDE list, but none of the genres in the EXCLUDE list."""
+    if not include_genres:
+        print("Include list must not be empty.")
+        return
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -96,7 +101,7 @@ def query_2(include_genres, exclude_genres=[]):
 
     # Print the results
     for row in results:
-        print(f"Movie: {row[0]}")
+        print(f"Movie: {row[0]} | Genres: {row[1]}") #to make sure we got the right genres
 
     cursor.close()
     conn.close()
@@ -131,7 +136,8 @@ def query_3(must_include, must_exclude):
     for row in results:
         print(f"Title: {row[0]}")
         # Print a small snippet to prove the keyword is there
-        print(f"Snippet: ...{row[1][:60]}...")
+        snippet = row[1] or "" # handle NULL
+        print(f"Snippet: ...{snippet[:60]}...")
         print("-" * 30)
 
     cursor.close()
@@ -170,7 +176,8 @@ def query_4(genre_name, min_rating):
     print(f"{'Title':<35} | {'Rating'} | {'Snippet'}")
     print("-" * 50)
     for row in results:
-        print(f"{row[0]:<35} | {row[1]:.2f} | {row[2][:60]}")
+        Snippet = row[1] or "" # handle NULL
+        print(f"{row[0]:<35} | {row[1]:.2f} | {Snippet[:60]}")
 
     cursor.close()
     conn.close()
